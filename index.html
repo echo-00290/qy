@@ -170,7 +170,7 @@ main{position:relative;z-index:3;max-width:720px;margin:0 auto;padding:6px 16px 
 @keyframes spin{to{transform:rotate(360deg);}}
 .ring{width:132px;height:132px;transform:rotate(-90deg);position:relative;}
 .ring-bg{fill:none;stroke:rgba(120,140,128,.16);stroke-width:11;}
-.ring-fg{fill:none;stroke:url("#ringGrad");stroke-width:11;stroke-linecap:round;stroke-dasharray:326.7;stroke-dashoffset:326.7;transition:stroke-dashoffset .9s cubic-bezier(.2,.75,.2,1);}
+.ring-fg{fill:none;stroke:url(#ringGrad);stroke-width:11;stroke-linecap:round;stroke-dasharray:326.7;stroke-dashoffset:326.7;transition:stroke-dashoffset .9s cubic-bezier(.2,.75,.2,1);}
 .ring-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
 .ring-big{font-size:27px;font-weight:900;line-height:1;letter-spacing:.5px;}
 .ring-unit{font-size:11px;color:var(--muted);margin-top:3px;font-weight:700;}
@@ -522,6 +522,8 @@ html[data-theme="dark"] .cheat-advice{background:rgba(120,90,30,.3);border-color
 
 </style>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22512%22%20height%3D%22512%22%20viewBox%3D%220%200%20512%20512%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22bg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%238FC6A6%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%236E8FC4%22%2F%3E%3C%2FlinearGradient%3E%3CradialGradient%20id%3D%22b%22%20cx%3D%2238%25%22%20cy%3D%2232%25%22%20r%3D%2272%25%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23AEBDF4%22%2F%3E%3Cstop%20offset%3D%2255%25%22%20stop-color%3D%22%236C7BD6%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%233E4AA0%22%2F%3E%3C%2FradialGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22122%22%20fill%3D%22url(%23bg)%22%2F%3E%3Ccircle%20cx%3D%22256%22%20cy%3D%22292%22%20r%3D%22134%22%20fill%3D%22url(%23b)%22%2F%3E%3Cellipse%20cx%3D%22206%22%20cy%3D%22232%22%20rx%3D%2234%22%20ry%3D%2226%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.3%22%2F%3E%3Cpath%20d%3D%22M256%20162%20q12%20-54%2078%20-60%20q-6%2062%20-78%2060%20z%22%20fill%3D%22%235F9E7E%22%2F%3E%3Cpath%20d%3D%22M256%20162%20q-60%20-8%20-72%20-52%20q58%20-6%2074%2052%20z%22%20fill%3D%22%237BB892%22%2F%3E%3Ccircle%20cx%3D%22256%22%20cy%3D%22162%22%20r%3D%2212%22%20fill%3D%22%233F7A5E%22%2F%3E%3C%2Fsvg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
 </head>
 <body>
 
@@ -611,14 +613,14 @@ html[data-theme="dark"] .cheat-advice{background:rgba(120,90,30,.3);border-color
         <div class="ring-wrap">
           <svg class="ring" viewBox="0 0 120 120">
             <defs>
-              <lineargradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#6FB795" />
-                <stop offset="55%" stop-color="#5E8FB0" />
-                <stop offset="100%" stop-color="#C89A5B" />
-              </lineargradient>
+              <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#6FB795"/>
+                <stop offset="55%" stop-color="#5E8FB0"/>
+                <stop offset="100%" stop-color="#C89A5B"/>
+              </linearGradient>
             </defs>
-            <circle class="ring-bg" cx="60" cy="60" r="52" />
-            <circle class="ring-fg" id="ringCircle" cx="60" cy="60" r="52" />
+            <circle class="ring-bg" cx="60" cy="60" r="52"></circle>
+            <circle class="ring-fg" id="ringCircle" cx="60" cy="60" r="52"></circle>
           </svg>
           <div class="ring-center">
             <div class="ring-big" id="wCurrent">—</div>
@@ -736,7 +738,7 @@ html[data-theme="dark"] .cheat-advice{background:rgba(120,90,30,.3);border-color
         <label class="field"><span>上周体重 (kg)</span><input id="cmpLast" type="number" inputmode="decimal" min="30" max="250" step="0.1" placeholder="上周体重"></label>
         <label class="field"><span>本周实际体重 (kg)</span><input id="cmpThis" type="number" inputmode="decimal" min="30" max="250" step="0.1" placeholder="本周体重"></label>
       </div>
-      <button class="btn btn-primary btn-block" id="cmpBtn">生成对比 &amp; 下周建议</button>
+      <button class="btn btn-primary btn-block" id="cmpBtn">生成对比 & 下周建议</button>
       <div class="cmp-result" id="cmpResult" style="display:none"></div>
     </div>
 
@@ -758,7 +760,7 @@ html[data-theme="dark"] .cheat-advice{background:rgba(120,90,30,.3);border-color
     </div>
 
     <div class="card">
-      <div class="card-head"><h2>🗂 记录历史</h2><span class="hint">体重 &amp; 花费一览</span></div>
+      <div class="card-head"><h2>🗂 记录历史</h2><span class="hint">体重 & 花费一览</span></div>
       <div class="history-box" id="historyBox"></div>
       <button class="btn btn-danger-ghost" id="resetBtn" style="margin-top:14px">清空全部数据（谨慎）</button>
     </div>

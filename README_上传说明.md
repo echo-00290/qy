@@ -1,0 +1,1 @@
+把本文件夹全部文件一起上传到 GitHub 仓库(qy)覆盖旧的即可变身可安装 App：index.html, manifest.webmanifest, sw.js, icon.svg, icon-192.png, icon-512.png。步骤：仓库 Add file → Upload files → 全选这些文件 → Commit changes；等 1-2 分钟后手机 Edge 打开网址，菜单“添加至手机/安装应用”就会亮起。
